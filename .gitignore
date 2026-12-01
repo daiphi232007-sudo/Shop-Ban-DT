@@ -1,0 +1,38 @@
+# 1. Thư viện phụ thuộc (Dependencies)
+node_modules/
+jspm_packages/
+
+# 2. File chứa biến môi trường & bí mật (BẮT BUỘC KHÔNG PUSH)
+.env
+.env.*
+!.env.example
+
+# 3. Nhật ký và log hệ thống (Logs)
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# 4. Trình soạn thảo & Môi trường IDE (Editor directories)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 5. File tạm hệ điều hành (OS files)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# 6. Thư mục build và tài liệu nội bộ / tạm thời
+dist/
+build/
+.cache/
+scratch/
+*.pdf

@@ -1,0 +1,25 @@
+{
+  "name": "phi-mobile-shop-backend",
+  "version": "1.0.0",
+  "description": "Backend đồ án thương mại điện tử bán điện thoại di động",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.11.2"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.14.0"
+  }
+}

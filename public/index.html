@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhiShop – Mua Điện Thoại Chính Hãng</title>
+    <meta name="description" content="PhiShop – Trang thương mại điện tử bán điện thoại di động chính hãng, giá tốt nhất.">
+    <link rel="stylesheet" href="/css/style.css?v=20260925b">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar">
+    <!-- Logo -->
+    <a class="nav-logo" href="#" onclick="navigateTo('home')">
+        Phi<span>Shop</span>
+    </a>
+
+    <!-- Nav links: Trang chủ + Các dòng máy -->
+    <div class="nav-links">
+        <a class="nav-link active" data-page="home" href="#" onclick="navigateTo('home')">Trang chủ</a>
+        <a class="nav-link" data-brand="Apple"   href="#" onclick="navigateToBrand('Apple')">iPhone</a>
+        <a class="nav-link" data-brand="Samsung" href="#" onclick="navigateToBrand('Samsung')">Samsung</a>
+        <a class="nav-link" data-brand="Xiaomi"  href="#" onclick="navigateToBrand('Xiaomi')">Xiaomi</a>
+        <a class="nav-link" data-brand="OPPO"    href="#" onclick="navigateToBrand('OPPO')">OPPO</a>
+        <a class="nav-link" data-brand="vivo"    href="#" onclick="navigateToBrand('vivo')">vivo</a>
+        <a class="nav-link" data-page="products" data-brand="Tất cả" href="#" onclick="navigateToBrand('Tất cả')">Tất cả máy</a>
+    </div>
+
+    <!-- Search -->
+    <div class="nav-search">
+        <input type="text" id="search-input" placeholder="Tìm kiếm điện thoại...">
+        <button class="nav-search-btn" onclick="doSearch(document.getElementById('search-input').value)" aria-label="Tìm kiếm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+    </div>
+
+    <!-- Nav right: Auth & Cart -->
+    <div class="nav-right">
+        <!-- Hỗ trợ / Liên hệ modal link -->
+        <a class="nav-link" href="#" onclick="openContactModal()">Hỗ trợ</a>
+
+        <!-- Đơn hàng link -->
+        <a class="nav-link nav-orders-link" data-page="orders" href="#" onclick="navigateTo('orders')">Đơn hàng</a>
+
+        <!-- Nút vào Admin cho Quản trị viên/Nhân viên -->
+        <button class="btn-admin-nav" id="nav-admin-btn" style="display:none" onclick="navigateTo('admin')">
+            ⚙️ Quản trị
+        </button>
+
+        <!-- Nút Hộp thư & Thông báo (User) -->
+        <button class="btn-notif-nav" id="btn-notif-nav" onclick="navigateTo('profile', 'notifications')" title="Hộp thư & Thông báo" style="display:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="nav-notif-badge" id="nav-notif-badge">0</span>
+        </button>
+
+        <!-- Giỏ hàng icon -->
+        <button class="btn-cart" onclick="navigateTo('cart')" title="Giỏ hàng" aria-label="Giỏ hàng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Chưa đăng nhập -->
+        <div id="nav-guest" style="display:flex; gap:8px">
+            <button class="btn-login"    onclick="openModal('login')">Đăng nhập</button>
+            <button class="btn-register" onclick="openModal('register')">Đăng ký</button>
+        </div>
+
+        <!-- Đã đăng nhập -->
+        <div class="user-menu" id="nav-user" style="display:none">
+            <button class="user-avatar-btn" onclick="toggleUserMenu()">
+                <div class="avatar-circle" id="nav-avatar-char">P</div>
+                <span id="nav-username">User</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+                <a href="#" id="dropdown-admin-link" onclick="navigateTo('admin'); closeUserMenu()" style="display:none; color: #dc2626; font-weight:700">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    Trang Quản trị (Admin)
+                </a>
+                <a href="#" onclick="navigateTo('profile', 'info'); closeUserMenu()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Trang cá nhân & Tài khoản
+                </a>
+                <a href="#" onclick="navigateTo('profile', 'notifications'); closeUserMenu()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Hộp thư & Phản hồi Admin
+                    <span id="dropdown-notif-count" style="margin-left:auto;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:100px;display:none">0</span>
+                </a>
+                <a href="#" onclick="navigateTo('orders'); closeUserMenu()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    Đơn hàng của tôi
+                </a>
+                <div class="divider"></div>
+                <button class="logout-btn" onclick="logout()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Đăng xuất
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main>
+
+    <!-- ══════════════════════════════════════
+         TRANG CHỦ
+         ══════════════════════════════════════ -->
+    <div class="page active" id="page-home">
+
+        <!-- ── Banner Động (Carousel Slider) ── -->
+        <div class="hero-slider-wrap" id="hero-slider">
+            <div class="hero-slider-track" id="slider-track">
+                <!-- Slide 1: iPhone 16 Pro Max -->
+                <div class="hero-slide active" style="--slide-bg: radial-gradient(circle at 75% 50%, #451a03 0%, #1c1917 55%, #0c0a09 100%);">
+                    <div class="slide-content">
+                        <span class="slide-badge">⚡ APPLE CHÍNH HÃNG VN/A</span>
+                        <h1 class="slide-title">iPhone 16 Pro Max<br><span>Titan Sa Mạc Đỉnh Cao</span></h1>
+                        <p class="slide-desc">Sức mạnh đột phá từ chip A18 Pro, Camera Fusion 48MP và Apple Intelligence thông minh vượt bậc.</p>
+                        <div class="slide-price-tag">
+                            <span class="price-val">Từ 36.990.000 ₫</span>
+                            <span class="price-installment">Trả góp 0% chỉ từ 3.082.000 ₫/tháng</span>
+                        </div>
+                        <div class="slide-btns">
+                            <button class="btn-hero-primary" onclick="openProductDetail(1)">Mua sắm ngay</button>
+                            <button class="btn-hero-outline" onclick="navigateToBrand('Apple')">Xem dòng iPhone</button>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/images/products/apple/1.jpg" alt="iPhone 16 Pro Max" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Slide 2: Samsung Galaxy S25 & S24 Ultra -->
+                <div class="hero-slide" style="--slide-bg: radial-gradient(circle at 75% 50%, #0c4a6e 0%, #0f172a 55%, #020617 100%);">
+                    <div class="slide-content">
+                        <span class="slide-badge" style="background:#0284c7;color:#fff">✨ QUYỀN NĂNG GALAXY AI</span>
+                        <h1 class="slide-title">Galaxy S25 Ultra<br><span>Dẫn Đầu Trí Tuệ Nhân Tạo</span></h1>
+                        <p class="slide-desc">Camera 200MP bắt trọn khoảnh khắc, bút S-Pen quyền năng và trợ lý Galaxy AI thông minh thế hệ mới.</p>
+                        <div class="slide-price-tag">
+                            <span class="price-val">Từ 31.990.000 ₫</span>
+                            <span class="price-installment">Giảm thêm 3 Triệu khi thanh toán thẻ</span>
+                        </div>
+                        <div class="slide-btns">
+                            <button class="btn-hero-primary" style="background:#0284c7" onclick="openProductDetail(21)">Khám phá ngay</button>
+                            <button class="btn-hero-outline" onclick="navigateToBrand('Samsung')">Bộ sưu tập Samsung</button>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/images/products/samsung/21.jpg" alt="Samsung Galaxy S25 Ultra" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Slide 3: Xiaomi 15 Ultra Leica -->
+                <div class="hero-slide" style="--slide-bg: radial-gradient(circle at 75% 50%, #14532d 0%, #064e3b 55%, #022c22 100%);">
+                    <div class="slide-content">
+                        <span class="slide-badge" style="background:#16a34a;color:#fff">📸 ỐNG KÍNH HUYỀN THOẠI LEICA</span>
+                        <h1 class="slide-title">Xiaomi 15 Ultra<br><span>Đỉnh Cao Nhiếp Ảnh Di Động</span></h1>
+                        <p class="slide-desc">Ống kính Summilux quang học đỉnh cao, cảm biến 1-inch thế hệ mới và chip Snapdragon 8 Elite bất bại.</p>
+                        <div class="slide-price-tag">
+                            <span class="price-val">Từ 27.990.000 ₫</span>
+                            <span class="price-installment">Tặng gói bảo hành VIP 24 tháng chính hãng</span>
+                        </div>
+                        <div class="slide-btns">
+                            <button class="btn-hero-primary" style="background:#16a34a" onclick="openProductDetail(41)">Xem chi tiết</button>
+                            <button class="btn-hero-outline" onclick="navigateToBrand('Xiaomi')">Xem dòng Xiaomi</button>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/images/products/xiaomi/41.jpg" alt="Xiaomi 15 Ultra" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Slide 4: Flash Sale Festival -->
+                <div class="hero-slide" style="--slide-bg: radial-gradient(circle at 75% 50%, #7f1d1d 0%, #450a0a 55%, #180505 100%);">
+                    <div class="slide-content">
+                        <span class="slide-badge" style="background:#dc2626;color:#fff">🔥 ĐẠI TIỆC FLASH SALE</span>
+                        <h1 class="slide-title">Lễ Hội Điện Thoại<br><span>Giảm Sốc Đến 35%</span></h1>
+                        <p class="slide-desc">Hàng loạt flagship và smartphone quốc dân giảm giá kịch sàn. Hỗ trợ mua trả góp 0% lãi suất duyệt hồ sơ 15 phút.</p>
+                        <div class="slide-price-tag">
+                            <span class="price-val" style="color:#f87171">Chỉ từ 2.990.000 ₫</span>
+                            <span class="price-installment">Miễn phí giao hàng hỏa tốc trong 2h</span>
+                        </div>
+                        <div class="slide-btns">
+                            <button class="btn-hero-primary" style="background:#dc2626" onclick="navigateTo('products')">Săn sale ngay</button>
+                            <button class="btn-hero-outline" onclick="navigateTo('products')">Xem tất cả điện thoại</button>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="/images/products/oppo/66.jpg" alt="OPPO Reno 12 Pro" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút điều hướng Slider (Prev / Next) -->
+            <button class="slider-btn slider-prev" onclick="prevSlide()" aria-label="Slide trước">‹</button>
+            <button class="slider-btn slider-next" onclick="nextSlide()" aria-label="Slide tiếp theo">›</button>
+
+            <!-- Chấm tròn điều hướng (Dots) -->
+            <div class="slider-dots" id="slider-dots">
+                <span class="slider-dot active" onclick="goToSlide(0)"></span>
+                <span class="slider-dot" onclick="goToSlide(1)"></span>
+                <span class="slider-dot" onclick="goToSlide(2)"></span>
+                <span class="slider-dot" onclick="goToSlide(3)"></span>
+            </div>
+        </div>
+
+        <!-- ── Dải Cam Kết Dịch Vụ ── -->
+        <div class="trust-bar-wrap">
+            <div class="trust-bar">
+                <div class="trust-item">
+                    <div class="trust-icon">🚚</div>
+                    <div class="trust-text">
+                        <strong>Giao hàng toàn quốc</strong>
+                        <span>Miễn phí giao đơn từ 500.000đ</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">🛡️</div>
+                    <div class="trust-text">
+                        <strong>100% Chính hãng</strong>
+                        <span>Bảo hành 12 tháng tại trung tâm hãng</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">🔄</div>
+                    <div class="trust-text">
+                        <strong>Đổi mới 30 ngày</strong>
+                        <span>Lỗi 1 đổi 1 nếu lỗi từ nhà sản xuất</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">💳</div>
+                    <div class="trust-text">
+                        <strong>Trả góp 0% Lãi suất</strong>
+                        <span>Thủ tục CCCD duyệt nhanh trong 15 phút</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Block 1: Đang Giảm Giá Sốc (Flash Sale) ── -->
+        <div class="home-block home-block--flash">
+            <div class="section">
+                <div class="flash-sale-header">
+                    <div class="flash-sale-title-wrap">
+                        <span class="flash-badge">⚡ FLASH SALE GIỜ VÀNG</span>
+                        <h2 class="flash-title">Đang giảm giá sốc</h2>
+                    </div>
+                    <div class="flash-countdown-box">
+                        <span class="countdown-label">Kết thúc sau:</span>
+                        <div class="countdown-timer">
+                            <span class="cd-box" id="cd-hours">08</span>
+                            <span class="cd-sep">:</span>
+                            <span class="cd-box" id="cd-mins">45</span>
+                            <span class="cd-sep">:</span>
+                            <span class="cd-box" id="cd-secs">30</span>
+                        </div>
+                    </div>
+                    <button class="btn-see-all-flash" onclick="navigateTo('products')">Xem tất cả ưu đãi →</button>
+                </div>
+                <div class="product-grid" id="home-flash-grid">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Block 2: Sản Phẩm Mới Ra Mắt (New Arrivals) ── -->
+        <div class="home-block">
+            <div class="section">
+                <div class="home-block-header">
+                    <div>
+                        <div class="section-tag-mini">✦ THẾ HỆ MỚI 2025</div>
+                        <h2 class="section-title">Sản phẩm mới ra mắt</h2>
+                        <p class="section-sub">Những siêu phẩm công nghệ hàng đầu vừa cập bến hệ thống PhiShop</p>
+                    </div>
+                    <button class="btn-see-all" onclick="navigateTo('products')">Xem tất cả →</button>
+                </div>
+                <div class="product-grid" id="home-new-grid">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Block 3: Điện Thoại Bán Chạy (Best Sellers) ── -->
+        <div class="home-block home-block--alt">
+            <div class="section">
+                <div class="home-block-header">
+                    <div>
+                        <div class="section-tag-mini">★ BÁN CHẠY NHẤT</div>
+                        <h2 class="section-title">Điện thoại bán chạy</h2>
+                        <p class="section-sub">Những mẫu smartphone được hàng nghìn khách hàng tin tưởng lựa chọn</p>
+                    </div>
+                    <button class="btn-see-all" onclick="navigateTo('products')">Xem tất cả →</button>
+                </div>
+                <div class="product-grid" id="home-bestseller-grid">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Block 4: Thương hiệu chính hãng ── -->
+        <div class="home-block">
+            <div class="section" style="padding-top:36px;padding-bottom:36px">
+                <h2 class="section-title" style="font-size:18px;text-align:center;margin-bottom:24px">Thương hiệu chính hãng</h2>
+                <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+                    <div onclick="navigateToBrand('Apple')" class="brand-chip">Apple (iPhone)</div>
+                    <div onclick="navigateToBrand('Samsung')" class="brand-chip">Samsung</div>
+                    <div onclick="navigateToBrand('Xiaomi')" class="brand-chip">Xiaomi</div>
+                    <div onclick="navigateToBrand('OPPO')" class="brand-chip">OPPO</div>
+                    <div onclick="navigateToBrand('vivo')" class="brand-chip">vivo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG SẢN PHẨM
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-products">
+        <div class="section">
+            <h2 class="section-title" id="products-heading">Tất cả sản phẩm</h2>
+            <p class="section-sub">Lọc theo thương hiệu và giá để tìm sản phẩm nhanh chóng</p>
+
+            <!-- Filter & Sort bar -->
+            <div class="filter-sort-bar">
+                <!-- Row 1: Thương hiệu + Sắp xếp -->
+                <div class="filter-sort-row">
+                    <!-- Bộ lọc thương hiệu -->
+                    <div class="filter-bar">
+                        <button class="filter-btn active" data-brand="Tất cả"  onclick="applyFilter('Tất cả')">Tất cả</button>
+                        <button class="filter-btn" data-brand="Apple"   onclick="applyFilter('Apple')">Apple (iPhone)</button>
+                        <button class="filter-btn" data-brand="Samsung" onclick="applyFilter('Samsung')">Samsung</button>
+                        <button class="filter-btn" data-brand="Xiaomi"  onclick="applyFilter('Xiaomi')">Xiaomi</button>
+                        <button class="filter-btn" data-brand="OPPO"    onclick="applyFilter('OPPO')">OPPO</button>
+                        <button class="filter-btn" data-brand="vivo"    onclick="applyFilter('vivo')">vivo</button>
+                    </div>
+
+                    <!-- Sắp xếp giá -->
+                    <div class="sort-bar">
+                        <label class="sort-label">Sắp xếp:</label>
+                        <select id="sort-price" onchange="applySort(this.value)" class="sort-select">
+                            <option value="default">Mới nhất</option>
+                            <option value="asc">Giá: Thấp → Cao</option>
+                            <option value="desc">Giá: Cao → Thấp</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2: Bộ lọc theo giá -->
+                <div class="price-filter-bar" id="price-filter-bar">
+                    <div class="price-filter-header">
+                        <span class="price-filter-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+                            Khoảng giá
+                        </span>
+                        <span class="price-filter-display" id="price-display">Tất cả mức giá</span>
+                        <button class="price-reset-btn" id="price-reset-btn" onclick="resetPriceFilter()" style="display:none">✕ Xóa lọc giá</button>
+                    </div>
+
+                    <!-- Quick presets -->
+                    <div class="price-presets">
+                        <button class="price-preset-btn active" data-min="0" data-max="0" onclick="applyPricePreset(this, 0, 0)">Tất cả</button>
+                        <button class="price-preset-btn" data-min="0" data-max="5000000" onclick="applyPricePreset(this, 0, 5000000)">Dưới 5 triệu</button>
+                        <button class="price-preset-btn" data-min="5000000" data-max="10000000" onclick="applyPricePreset(this, 5000000, 10000000)">5 – 10 triệu</button>
+                        <button class="price-preset-btn" data-min="10000000" data-max="20000000" onclick="applyPricePreset(this, 10000000, 20000000)">10 – 20 triệu</button>
+                        <button class="price-preset-btn" data-min="20000000" data-max="35000000" onclick="applyPricePreset(this, 20000000, 35000000)">20 – 35 triệu</button>
+                        <button class="price-preset-btn" data-min="35000000" data-max="0" onclick="applyPricePreset(this, 35000000, 0)">Trên 35 triệu</button>
+                    </div>
+
+                    <!-- Custom range -->
+                    <div class="price-custom">
+                        <span class="price-custom-label">Tùy chỉnh:</span>
+                        <div class="price-input-group">
+                            <input type="number" id="price-min" class="price-input" placeholder="Từ (VNĐ)" min="0" step="500000"
+                                   oninput="onPriceInputChange()">
+                            <span class="price-dash">—</span>
+                            <input type="number" id="price-max" class="price-input" placeholder="Đến (VNĐ)" min="0" step="500000"
+                                   oninput="onPriceInputChange()">
+                            <button class="price-apply-btn" onclick="applyCustomPrice()">Áp dụng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product count -->
+            <div class="product-count" id="product-count" style="display:none"></div>
+
+            <!-- Product grid -->
+            <div class="product-grid" id="product-grid">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG GIỎ HÀNG
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-cart">
+        <div class="section">
+            <h2 class="section-title">Giỏ hàng của bạn</h2>
+            <p class="section-sub">Kiểm tra lại sản phẩm trong giỏ trước khi tiến hành thanh toán</p>
+
+            <div class="cart-container">
+                <!-- Danh sách sản phẩm trong giỏ -->
+                <div class="cart-list" id="cart-list"></div>
+
+                <!-- Panel tổng kết -->
+                <div class="order-summary" id="order-summary">
+                    <h3>Tóm tắt giỏ hàng</h3>
+
+                    <!-- Khung nhập mã giảm giá Voucher -->
+                    <div class="cart-voucher-box">
+                        <label style="font-size:12px;font-weight:700;color:var(--gray-700);display:flex;align-items:center;gap:6px;margin-bottom:6px">
+                            <span>🎟️ Mã giảm giá / Voucher:</span>
+                        </label>
+                        <div style="display:flex;gap:6px;margin-bottom:6px">
+                            <input type="text" id="cart-voucher-input" placeholder="Nhập mã (VD: PHI2026)" style="flex:1;padding:8px 10px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:13px;text-transform:uppercase">
+                            <button type="button" class="btn-sm-action primary" onclick="applyCartVoucher()" style="padding:8px 14px;font-size:12px;white-space:nowrap;background:var(--primary);color:#fff">Áp dụng</button>
+                        </div>
+                        <div id="cart-voucher-active" style="display:none;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:6px 10px;font-size:12px;color:#065f46;margin-bottom:8px">
+                            <div style="display:flex;align-items:center;justify-content:space-between">
+                                <span id="cart-voucher-tag">✓ Đã áp mã <strong>PHI2026</strong></span>
+                                <button type="button" onclick="removeAppliedVoucher()" style="background:none;border:none;color:#dc2626;cursor:pointer;font-weight:700;font-size:12px">✕ Gỡ</button>
+                            </div>
+                        </div>
+                        <div class="quick-vouchers-chips" style="display:flex;gap:4px;flex-wrap:wrap">
+                            <span class="voucher-chip" onclick="quickApplyVoucher('PHI2026')">🏷️ PHI2026 (-10%)</span>
+                            <span class="voucher-chip" onclick="quickApplyVoucher('FREESHIP')">🚚 FREESHIP (-50k)</span>
+                            <span class="voucher-chip" onclick="quickApplyVoucher('VIPSHOP')">⭐ VIPSHOP (-500k)</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-row" style="margin-top:12px">
+                        <span>Số lượng sản phẩm</span>
+                        <span id="summary-items">0 sản phẩm</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tạm tính</span>
+                        <span id="summary-subtotal">0đ</span>
+                    </div>
+                    <div class="summary-row" id="summary-discount-row" style="display:none;color:#059669">
+                        <span>Giảm giá Voucher</span>
+                        <strong id="summary-discount">-0đ</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển</span>
+                        <span style="color:var(--success);font-weight:700">MIỄN PHÍ</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Tổng cộng</span>
+                        <span id="summary-total">0đ</span>
+                    </div>
+
+                    <button class="btn-proceed-checkout" id="btn-proceed-checkout" onclick="goToCheckout('cod')">
+                        Tiến hành Thanh toán COD / QR →
+                    </button>
+                    <button class="btn-proceed-installment" id="btn-proceed-installment" onclick="goToCheckout('installment')">
+                        💳 Mua Trả góp 0% (Lập Hợp Đồng Online) →
+                    </button>
+                    <div class="cart-installment-promo-tip">
+                        <span>✨</span>
+                        <span><strong>Ưu đãi Trả góp PhiShop:</strong> Trả trước từ 0đ • Lãi suất 0% • Tự động tạo Hợp đồng pháp lý cá nhân hóa theo từng sản phẩm.</span>
+                    </div>
+                    <button onclick="navigateTo('products')" style="width:100%;margin-top:10px;padding:10px;font-size:13px;font-weight:600;color:var(--gray-600);text-align:center">
+                        ← Tiếp tục chọn thêm điện thoại
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG THANH TOÁN (CHECKOUT BẮT BUỘC)
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-checkout">
+        <div class="section" style="max-width:1080px">
+            <div style="margin-bottom:16px">
+                <button onclick="navigateTo('cart')" class="detail-back-btn">
+                    ← Quay lại giỏ hàng
+                </button>
+            </div>
+            <h2 class="section-title">Thanh toán & Đặt hàng COD</h2>
+            <p class="section-sub">Vui lòng cung cấp chính xác địa chỉ và số điện thoại để PhiShop giao hàng tận nơi</p>
+
+            <div class="form-error" id="checkout-form-error" style="display:none;margin-top:12px"></div>
+
+            <div class="checkout-grid">
+                <!-- Cột trái: Thông tin nhận hàng & Thanh toán -->
+                <div class="checkout-left">
+                    <!-- 1. Thông tin người nhận -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">1</span>
+                            <span class="checkout-card-title">Thông tin người nhận</span>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:12.5px;font-weight:700">Họ và tên người nhận *</label>
+                            <input type="text" id="checkout-inp-name" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name">
+                            <div class="field-error-msg" id="err-checkout-name"></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                            <div class="form-group" style="margin-bottom:0">
+                                <label style="font-size:12.5px;font-weight:700">Số điện thoại *</label>
+                                <input type="tel" id="checkout-inp-phone" placeholder="0901234567" autocomplete="tel">
+                                <div class="field-error-msg" id="err-checkout-phone"></div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label style="font-size:12.5px;font-weight:700">Email nhận thông báo</label>
+                                <input type="email" id="checkout-inp-email" placeholder="you@gmail.com" autocomplete="email">
+                                <div class="field-error-msg" id="err-checkout-email"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Địa chỉ giao hàng -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">2</span>
+                            <span class="checkout-card-title">Địa chỉ nhận hàng</span>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:12.5px;font-weight:700">Địa chỉ cụ thể (Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành) *</label>
+                            <textarea id="checkout-inp-address" rows="3" style="width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:inherit;resize:vertical"
+                                      placeholder="Ví dụ: 123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh"></textarea>
+                            <div class="field-error-msg" id="err-checkout-address"></div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label style="font-size:12.5px;font-weight:700">Ghi chú đơn hàng (Tùy chọn)</label>
+                            <input type="text" id="checkout-inp-note" placeholder="Ví dụ: Giao hàng vào giờ hành chính, gọi trước 15 phút...">
+                        </div>
+                    </div>
+
+                    <!-- 3. Phương thức thanh toán -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">3</span>
+                            <span class="checkout-card-title">Hình thức thanh toán</span>
+                        </div>
+
+                        <!-- Lựa chọn COD (Default) -->
+                        <div class="payment-option-card selected" id="opt-payment-cod" onclick="selectPaymentMethod('cod')">
+                            <input type="radio" name="payment_method" value="cod" checked class="payment-radio" id="rad-pay-cod">
+                            <div class="payment-info">
+                                <div class="payment-title-row">
+                                    <span class="payment-name">Thanh toán khi nhận hàng (COD)</span>
+                                    <span class="payment-badge-popular">Khuyên dùng</span>
+                                </div>
+                                <p class="payment-desc">
+                                    Quý khách nhận máy, kiểm tra đúng sản phẩm, phụ kiện và hóa đơn rồi mới thanh toán tiền mặt cho bưu tá giao hàng. An toàn 100%.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Lựa chọn Chuyển khoản QR qua SePay -->
+                        <div class="payment-option-card" id="opt-payment-sepay" onclick="selectPaymentMethod('sepay')">
+                            <input type="radio" name="payment_method" value="sepay" class="payment-radio" id="rad-pay-sepay">
+                            <div class="payment-info">
+                                <div class="payment-title-row">
+                                    <span class="payment-name">Thanh toán qua mã QR (SePay - VietQR)</span>
+                                    <span class="payment-badge-popular" style="background:#e0f2fe;color:#0284c7;border-color:#bae6fd">Xác nhận tự động</span>
+                                </div>
+                                <p class="payment-desc">
+                                    Quét mã QR bằng ứng dụng ngân hàng bất kỳ. Cổng thanh toán SePay sẽ tự động kiểm tra và kích hoạt đơn hàng ngay sau khi nhận tiền.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Lựa chọn Thanh toán Trả góp (MỚI) -->
+                        <div class="payment-option-card" id="opt-payment-installment" onclick="selectPaymentMethod('installment')">
+                            <input type="radio" name="payment_method" value="installment" class="payment-radio" id="rad-pay-installment">
+                            <div class="payment-info">
+                                <div class="payment-title-row">
+                                    <span class="payment-name">Thanh toán Trả góp (0% Lãi suất / Công ty tài chính)</span>
+                                    <span class="payment-badge-popular" style="background:#fef3c7;color:#b45309;border-color:#fde68a">Hợp đồng điện tử ✍️</span>
+                                </div>
+                                <p class="payment-desc">
+                                    Trả trước từ 0đ. Tự động khởi tạo Hợp đồng Tín dụng & Mua bán Trả góp chính thức, cá nhân hóa số tiền và lịch trả nợ chuẩn xác cho bạn và từng sản phẩm.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- KHỐI CẤU HÌNH TRẢ GÓP & LẬP HỢP ĐỒNG (HIỂN THỊ KHI CHỌN TRẢ GÓP) -->
+                        <div class="checkout-installment-panel" id="checkout-installment-panel" style="display:none">
+                            <div class="inst-panel-header">
+                                <div class="inst-panel-title">
+                                    <span>📑 Thiết lập phương án & Hợp đồng Trả góp</span>
+                                </div>
+                                <span class="inst-panel-badge">Hồ sơ thẩm định online 15 phút</span>
+                            </div>
+
+                            <!-- 1. Hình thức trả góp -->
+                            <div class="inst-field-block">
+                                <label class="inst-field-label">1. Hình thức trả góp:</label>
+                                <div class="installment-methods-grid">
+                                    <div class="inst-method-box active" id="chk-tab-finance">
+                                        <div class="inst-box-icon">🏢</div>
+                                        <div>
+                                            <div class="inst-box-name">Công ty Tài chính (Duyệt qua CCCD)</div>
+                                            <div class="inst-box-desc">Home Credit, FE Credit, HD SAISON • Duyệt hồ sơ nhanh chóng bằng CCCD gắn chip</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Chọn đơn vị hỗ trợ -->
+                            <div class="inst-field-block">
+                                <label class="inst-field-label">2. Đơn vị tài chính liên kết (Duyệt hồ sơ qua CCCD):</label>
+                                <select id="chk-inst-provider" class="inst-select-input" onchange="updateCheckoutInstCalc()">
+                                    <optgroup label="Công ty tài chính tiêu dùng" id="optgroup-finance">
+                                        <option value="Công ty Tài chính Home Credit Việt Nam">Home Credit Việt Nam (Khuyên dùng)</option>
+                                        <option value="Công ty Tài chính TNHH MTV FE Credit (VPBank SMBC)">FE Credit (VPBank SMBC)</option>
+                                        <option value="Công ty Tài chính TNHH HD SAISON">HD SAISON</option>
+                                        <option value="Công ty Tài chính Mirae Asset Finance">Mirae Asset Finance Việt Nam</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <!-- 3. Gói lãi suất -->
+                            <div class="inst-field-block" id="chk-package-block">
+                                <label class="inst-field-label">3. Chương trình ưu đãi lãi suất:</label>
+                                <div class="inst-package-row">
+                                    <button type="button" class="inst-pkg-btn active" id="chk-pkg-zero" onclick="setCheckoutInstPackage('zero')">
+                                        ⭐ Gói Trả Góp 0% Lãi Suất (PhiShop tài trợ lãi)
+                                    </button>
+                                    <button type="button" class="inst-pkg-btn" id="chk-pkg-std" onclick="setCheckoutInstPackage('standard')">
+                                        Gói Tiêu Chuẩn Linh Hoạt (1.49%/tháng)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 4. Kỳ hạn trả góp -->
+                            <div class="inst-field-block">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                                    <label class="inst-field-label" style="margin-bottom:0">4. Chọn kỳ hạn trả góp (tháng):</label>
+                                    <span style="font-size:12px;color:var(--gray-500);font-weight:600">Đang chọn: <strong id="chk-display-term" style="color:var(--primary)">6 tháng</strong></span>
+                                </div>
+                                <div class="inst-pills-row">
+                                    <button type="button" class="chk-term-btn" data-term="3" onclick="setCheckoutInstTerm(3)">3 tháng</button>
+                                    <button type="button" class="chk-term-btn active" data-term="6" onclick="setCheckoutInstTerm(6)">6 tháng <span class="chk-rec">Đề xuất</span></button>
+                                    <button type="button" class="chk-term-btn" data-term="9" onclick="setCheckoutInstTerm(9)">9 tháng</button>
+                                    <button type="button" class="chk-term-btn" data-term="12" onclick="setCheckoutInstTerm(12)">12 tháng</button>
+                                    <button type="button" class="chk-term-btn" data-term="18" onclick="setCheckoutInstTerm(18)">18 tháng</button>
+                                    <button type="button" class="chk-term-btn" data-term="24" onclick="setCheckoutInstTerm(24)">24 tháng</button>
+                                </div>
+                            </div>
+
+                            <!-- 5. Tỷ lệ trả trước -->
+                            <div class="inst-field-block">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                                    <label class="inst-field-label" style="margin-bottom:0">5. Chọn mức trả trước:</label>
+                                    <span style="font-size:12px;color:var(--gray-500);font-weight:600">Trả trước: <strong id="chk-display-downpay" style="color:#0284c7">20%</strong></span>
+                                </div>
+                                <div class="inst-pills-row">
+                                    <button type="button" class="chk-downpay-btn" data-down="0" onclick="setCheckoutInstDownpay(0)">0% (Trả trước 0đ)</button>
+                                    <button type="button" class="chk-downpay-btn active" data-down="20" onclick="setCheckoutInstDownpay(20)">20%</button>
+                                    <button type="button" class="chk-downpay-btn" data-down="30" onclick="setCheckoutInstDownpay(30)">30%</button>
+                                    <button type="button" class="chk-downpay-btn" data-down="40" onclick="setCheckoutInstDownpay(40)">40%</button>
+                                    <button type="button" class="chk-downpay-btn" data-down="50" onclick="setCheckoutInstDownpay(50)">50%</button>
+                                    <button type="button" class="chk-downpay-btn" data-down="60" onclick="setCheckoutInstDownpay(60)">60%</button>
+                                </div>
+                            </div>
+
+                            <!-- 6. BẢNG DỰ TOÁN TÀI CHÍNH TỨC THÌ (REAL-TIME FINANCIAL BREAKDOWN) -->
+                            <div class="inst-financial-summary-card">
+                                <div class="financial-card-header">
+                                    <div class="fin-badge">📊 DỰ TOÁN TÀI CHÍNH TRẢ GÓP</div>
+                                    <div class="fin-notice" id="chk-fin-rate-tag">Lãi suất 0% • Miễn phí hồ sơ</div>
+                                </div>
+
+                                <div class="fin-highlight-box">
+                                    <div class="fin-highlight-lbl">SỐ TIỀN CẦN GÓP ĐỊNH KỲ HÀNG THÁNG</div>
+                                    <div class="fin-highlight-val" id="chk-fin-monthly">0 đ / tháng</div>
+                                    <div class="fin-highlight-sub" id="chk-fin-schedule-sub">Kỳ thanh toán: Ngày 05 hàng tháng</div>
+                                </div>
+
+                                <div class="fin-details-grid">
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Tổng giá trị đơn hàng:</span>
+                                        <strong class="fin-item-val" id="chk-fin-total-order">0 đ</strong>
+                                    </div>
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Số tiền trả trước (<span id="chk-fin-down-pct">20%</span>):</span>
+                                        <strong class="fin-item-val" id="chk-fin-down-amount" style="color:#0284c7">0 đ</strong>
+                                    </div>
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Số tiền vay gốc trả góp:</span>
+                                        <strong class="fin-item-val" id="chk-fin-principal">0 đ</strong>
+                                    </div>
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Lãi suất vay áp dụng:</span>
+                                        <strong class="fin-item-val" id="chk-fin-rate-val">0% / tháng</strong>
+                                    </div>
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Tổng tiền lãi trong kỳ:</span>
+                                        <strong class="fin-item-val" id="chk-fin-interest">0 đ</strong>
+                                    </div>
+                                    <div class="fin-item">
+                                        <span class="fin-item-name">Tổng tiền toàn bộ hợp đồng:</span>
+                                        <strong class="fin-item-val" id="chk-fin-total-pay" style="color:var(--accent)">0 đ</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 7. THÔNG TIN PHÁP LÝ BẮT BUỘC ĐỂ LẬP HỢP ĐỒNG -->
+                            <div class="inst-legal-form">
+                                <div class="inst-legal-title">
+                                    <span>👤 Thông tin Bên Vay & Lập Hợp đồng Trả góp</span>
+                                    <span style="font-size:11.5px;color:#dc2626;font-weight:600">* Bắt buộc theo Bộ luật Dân sự</span>
+                                </div>
+
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                                    <div class="form-group" style="margin-bottom:0">
+                                        <label style="font-size:12px;font-weight:700">Số CCCD / CMND (12 số) *</label>
+                                        <input type="text" id="chk-inp-idcard" placeholder="Ví dụ: 079204001234" maxlength="12">
+                                        <div class="field-error-msg" id="err-chk-idcard"></div>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0">
+                                        <label style="font-size:12px;font-weight:700">Ngày sinh (Bên Vay) *</label>
+                                        <input type="date" id="chk-inp-birthdate" value="1998-05-20">
+                                        <div class="field-error-msg" id="err-chk-birthdate"></div>
+                                    </div>
+                                </div>
+
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                                    <div class="form-group" style="margin-bottom:0">
+                                        <label style="font-size:12px;font-weight:700">Ngày cấp CCCD</label>
+                                        <input type="text" id="chk-inp-iddate" placeholder="Ví dụ: 15/08/2022" value="15/08/2022">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0">
+                                        <label style="font-size:12px;font-weight:700">Nơi cấp CCCD</label>
+                                        <input type="text" id="chk-inp-idplace" placeholder="Cục CS QLHC về TTXH" value="Cục Cảnh sát QLHC về TTXH">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:12px">
+                                    <label style="font-size:12px;font-weight:700">Thu nhập hàng tháng ước tính (Thẩm định tín chấp)</label>
+                                    <select id="chk-inp-income" class="inst-select-input">
+                                        <option value="Dưới 10.000.000 đ">Dưới 10 triệu đồng / tháng</option>
+                                        <option value="10.000.000 đ - 15.000.000 đ" selected>10 - 15 triệu đồng / tháng</option>
+                                        <option value="15.000.000 đ - 25.000.000 đ">15 - 25 triệu đồng / tháng</option>
+                                        <option value="Trên 25.000.000 đ">Trên 25 triệu đồng / tháng</option>
+                                    </select>
+                                </div>
+
+                                <label class="inst-agree-row">
+                                    <input type="checkbox" id="chk-inp-agree" checked>
+                                    <span>
+                                        Tôi cam kết các thông tin cá nhân trên là chính xác và đồng ý xác lập <strong>Hợp đồng Mua bán & Tín dụng Trả góp điện tử</strong> với PhiShop và Đơn vị tài chính theo Luật Giao dịch điện tử.
+                                    </span>
+                                </label>
+                                <div class="field-error-msg" id="err-chk-agree"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Tóm tắt đơn hàng & Nút Xác nhận -->
+                <div class="checkout-right">
+                    <div class="checkout-card" style="position:sticky;top:84px">
+                        <h3 style="font-size:17px;font-weight:800;color:var(--black);margin-bottom:14px">
+                            Kiểm tra đơn hàng (<span id="checkout-item-count">0</span>)
+                        </h3>
+
+                        <!-- Danh sách sản phẩm mini -->
+                        <div class="checkout-items-summary" id="checkout-items-list"></div>
+
+                        <!-- Khung Voucher trong Checkout -->
+                        <div class="checkout-voucher-box" style="margin:12px 0;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">
+                            <label style="font-size:12px;font-weight:700;color:var(--gray-700);display:flex;align-items:center;gap:6px;margin-bottom:6px">
+                                <span>🎟️ Mã ưu đãi / Voucher</span>
+                            </label>
+                            <div style="display:flex;gap:6px;margin-bottom:6px">
+                                <input type="text" id="checkout-voucher-input" placeholder="VD: PHI2026" style="flex:1;padding:8px 10px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:13px;text-transform:uppercase">
+                                <button type="button" class="btn-sm-action primary" onclick="applyCheckoutVoucher()" style="padding:8px 14px;font-size:12px;white-space:nowrap;background:var(--primary);color:#fff">Áp dụng</button>
+                            </div>
+                            <div id="checkout-voucher-active" style="display:none;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:6px 10px;font-size:12px;color:#065f46;margin-bottom:8px">
+                                <div style="display:flex;align-items:center;justify-content:space-between">
+                                    <span id="checkout-voucher-tag">✓ Đã áp mã <strong>PHI2026</strong></span>
+                                    <button type="button" onclick="removeAppliedVoucher()" style="background:none;border:none;color:#dc2626;cursor:pointer;font-weight:700;font-size:12px">✕ Gỡ</button>
+                                </div>
+                            </div>
+                            <div class="quick-vouchers-chips" style="display:flex;gap:4px;flex-wrap:wrap">
+                                <span class="voucher-chip" onclick="quickApplyVoucher('PHI2026')">🏷️ PHI2026 (-10%)</span>
+                                <span class="voucher-chip" onclick="quickApplyVoucher('FREESHIP')">🚚 FREESHIP (-50k)</span>
+                                <span class="voucher-chip" onclick="quickApplyVoucher('VIPSHOP')">⭐ VIPSHOP (-500k)</span>
+                            </div>
+                        </div>
+
+                        <!-- Dòng tính tiền -->
+                        <div style="border-top:1px solid var(--gray-200);padding-top:14px;margin-top:14px">
+                            <div class="summary-row">
+                                <span>Tạm tính</span>
+                                <strong id="checkout-subtotal">0đ</strong>
+                            </div>
+                            <div class="summary-row" id="checkout-discount-row" style="display:none;color:#059669">
+                                <span>Giảm giá Voucher</span>
+                                <strong id="checkout-discount">-0đ</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Phí vận chuyển</span>
+                                <span style="color:var(--success);font-weight:700">MIỄN PHÍ</span>
+                            </div>
+                            <div class="summary-row total" style="margin-top:8px">
+                                <span>Tổng thanh toán</span>
+                                <span id="checkout-total" style="color:var(--accent);font-size:20px;font-weight:800">0đ</span>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8fafc;border-radius:8px;padding:10px 12px;margin:14px 0;font-size:12px;color:var(--gray-600);line-height:1.5">
+                            🛡️ <strong>Chính sách PhiShop:</strong> 1 đổi 1 trong 30 ngày nếu lỗi • Bảo hành 12 tháng chính hãng • Hỗ trợ kỹ thuật trọn đời.
+                        </div>
+
+                        <button class="btn-confirm-order" id="btn-confirm-order" onclick="submitCheckoutOrder()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span id="btn-confirm-text">Xác nhận Đặt hàng (COD)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG THANH TOÁN QR SEPAY ĐỘNG
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-sepay-payment">
+        <div class="section sepay-payment-container">
+            <div style="margin-bottom:16px">
+                <button onclick="navigateTo('checkout')" class="detail-back-btn">
+                    ← Quay lại giỏ hàng / Đặt hàng
+                </button>
+            </div>
+
+            <!-- Banner Header -->
+            <div class="sepay-header-banner">
+                <div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
+                        <h2 style="font-size:20px;font-weight:800;color:var(--black);margin:0">
+                            Thanh toán đơn hàng #DH-<span id="sepay-order-id-title">00</span>
+                        </h2>
+                        <span id="sepay-status-pill" class="sepay-status-pill waiting">
+                            ⏳ Chờ thanh toán
+                        </span>
+                    </div>
+                    <p style="font-size:13.5px;color:var(--gray-600);margin:0">
+                        Vui lòng quét mã QR bên dưới hoặc chuyển khoản chính xác thông tin để hoàn tất đơn hàng.
+                    </p>
+                </div>
+                <div class="sepay-countdown-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Hết hạn sau: <strong id="sepay-countdown-timer">15:00</strong></span>
+                </div>
+            </div>
+
+            <!-- Grid 2 cột: Cột trái QR, Cột phải Thông tin -->
+            <div class="sepay-grid">
+                <!-- Cột trái: Mã QR SePay -->
+                <div class="sepay-card sepay-qr-wrapper">
+                    <div style="font-size:14px;font-weight:700;color:var(--black);margin-bottom:14px;display:flex;align-items:center;gap:8px">
+                        <span>Mã QR SePay (VietQR)</span>
+                        <span style="font-size:11px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:100px;font-weight:700">Tự động 24/7</span>
+                    </div>
+
+                    <div class="sepay-qr-box">
+                        <img id="sepay-qr-image" class="sepay-qr-img" src="" alt="Mã QR thanh toán SePay" referrerpolicy="no-referrer">
+                    </div>
+
+                    <!-- Pulse radar -->
+                    <div class="sepay-pulse-box">
+                        <span class="sepay-live-dot"></span>
+                        <span id="sepay-listen-text">Đang lắng nghe giao dịch SePay...</span>
+                    </div>
+
+                    <div style="font-size:12px;color:var(--gray-500);margin-top:12px;line-height:1.4">
+                        Quét được bằng mọi ứng dụng Ngân hàng (MB, VCB, Techcombank, BIDV...) và Ví điện tử.
+                    </div>
+
+                    <a id="sepay-btn-download-qr" href="#" target="_blank" class="btn-hero-outline" style="width:100%;margin-top:14px;padding:8px 12px;font-size:12.5px;text-align:center;text-decoration:none">
+                        📥 Mở ảnh mã QR gốc
+                    </a>
+                </div>
+
+                <!-- Cột phải: Chi tiết chuyển khoản & Hướng dẫn -->
+                <div class="sepay-card">
+                    <h3 style="font-size:16px;font-weight:800;color:var(--black);margin-bottom:14px">
+                        Thông tin chuyển khoản ngân hàng
+                    </h3>
+
+                    <!-- Bảng thông tin chuyển khoản -->
+                    <div class="sepay-info-table">
+                        <div class="sepay-info-row">
+                            <span class="sepay-info-label">Ngân hàng thụ hưởng:</span>
+                            <div class="sepay-info-val-group">
+                                <strong id="sepay-bank-name" style="color:var(--black)">MBBank</strong>
+                            </div>
+                        </div>
+
+                        <div class="sepay-info-row">
+                            <span class="sepay-info-label">Chủ tài khoản:</span>
+                            <div class="sepay-info-val-group">
+                                <strong id="sepay-account-name" style="color:var(--black)">QUACH DAI PHI</strong>
+                            </div>
+                        </div>
+
+                        <div class="sepay-info-row">
+                            <span class="sepay-info-label">Số tài khoản:</span>
+                            <div class="sepay-info-val-group">
+                                <strong id="sepay-account-number" style="font-size:15px;color:#0284c7;letter-spacing:.5px">0937869128</strong>
+                                <button type="button" class="btn-copy-mini" onclick="copySepayField('sepay-account-number')">
+                                    📋 Sao chép
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sepay-info-row">
+                            <span class="sepay-info-label">Số tiền thanh toán:</span>
+                            <div class="sepay-info-val-group">
+                                <strong id="sepay-amount-display" style="font-size:17px;color:var(--accent);font-weight:800">0đ</strong>
+                                <button type="button" class="btn-copy-mini" onclick="copySepayField('sepay-amount-raw')">
+                                    📋 Sao chép
+                                </button>
+                                <span id="sepay-amount-raw" style="display:none">0</span>
+                            </div>
+                        </div>
+
+                        <div class="sepay-info-row" style="background:#fffbeb;border-color:#fef3c7">
+                            <span class="sepay-info-label" style="color:#b45309">Nội dung chuyển khoản *:</span>
+                            <div class="sepay-info-val-group">
+                                <strong id="sepay-transfer-memo" style="font-size:16px;color:#b45309;background:#fde68a;padding:3px 10px;border-radius:6px;letter-spacing:1px">DH00</strong>
+                                <button type="button" class="btn-copy-mini" onclick="copySepayField('sepay-transfer-memo')">
+                                    📋 Sao chép
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cảnh báo bắt buộc -->
+                    <div class="sepay-warning-note">
+                        ⚠️ <strong>LƯU Ý QUAN TRỌNG:</strong> Quý khách vui lòng điền <strong>chính xác nội dung chuyển khoản</strong> <span id="sepay-transfer-memo-inline" style="font-weight:800;text-decoration:underline">DH00</span> để hệ thống SePay tự động ghi nhận và xác nhận đơn hàng thành công ngay lập tức!
+                    </div>
+
+                    <!-- Nút thao tác -->
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <!-- Nút xác nhận chuyển khoản cho Admin duyệt -->
+                        <button class="btn-hero-primary" id="btn-confirm-transfer-done" style="width:100%;padding:14px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg, #10b981 0%, #059669 100%);color:#fff;border:none;border-radius:10px;box-shadow:0 4px 14px rgba(16,185,129,.35);cursor:pointer;transition:all .2s ease" onclick="confirmTransferPaidWaitingApproval()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            ✅ Tôi đã chuyển khoản xong (Xác nhận & Chờ Admin duyệt)
+                        </button>
+
+                        <button class="btn-hero-outline" style="width:100%;padding:11px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="checkSepayStatusManually()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            Kiểm tra tự động với SePay Webhook
+                        </button>
+
+                        <button class="btn-hero-outline" style="width:100%;font-size:13px;border-style:dashed;color:#4338ca;border-color:#a5b4fc;background:#eef2ff" onclick="simulateSepayPaymentAction()">
+                            🧪 Giả lập thanh toán SePay thành công (Dành cho Test / Chấm bài)
+                        </button>
+
+                        <div style="display:flex;gap:10px;margin-top:4px">
+                            <button class="btn-hero-outline" style="flex:1;font-size:12.5px;padding:8px" onclick="navigateTo('orders')">
+                                📋 Xem lịch sử đơn hàng
+                            </button>
+                            <button class="btn-hero-outline" style="flex:1;font-size:12.5px;padding:8px" onclick="navigateTo('products')">
+                                🛒 Tiếp tục mua sắm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG ĐẶT HÀNG THÀNH CÔNG
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-order-success">
+        <div class="section">
+            <div class="order-success-box">
+                <div class="success-icon-badge" id="success-icon-badge">✓</div>
+                <h2 class="order-success-title" id="order-success-title">Đặt hàng thành công!</h2>
+                <div class="order-success-code" id="success-order-code">Mã đơn hàng: #DH-000</div>
+                <p style="font-size:14.5px;color:var(--gray-600);line-height:1.6;margin-bottom:20px" id="success-order-desc">
+                    Cảm ơn bạn đã tin tưởng mua sắm tại <strong>PhiShop</strong>. Đơn hàng của bạn đã được ghi nhận vào hệ thống và đang chờ bộ phận quản trị xác nhận.
+                </p>
+
+                <div class="order-success-details">
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Trạng thái đơn hàng:</span>
+                        <div id="success-order-status">
+                            <span style="background:#fef3c7;color:#b45309;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:700">⏳ Đang đợi Admin duyệt</span>
+                        </div>
+                    </div>
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Người nhận:</span>
+                        <strong id="success-customer-name">---</strong>
+                    </div>
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Số điện thoại:</span>
+                        <strong id="success-phone">---</strong>
+                    </div>
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Địa chỉ giao:</span>
+                        <span id="success-address" style="text-align:right;max-width:320px;font-weight:600">---</span>
+                    </div>
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Phương thức thanh toán:</span>
+                        <strong style="color:#0284c7" id="success-pay-method">Thanh toán khi nhận hàng (COD)</strong>
+                    </div>
+                    <div class="order-success-row">
+                        <span style="color:var(--gray-600)">Tổng tiền thanh toán:</span>
+                        <strong style="color:var(--accent)" id="success-total">0đ</strong>
+                    </div>
+                </div>
+
+                <!-- Nút thao tác Hợp đồng nếu là đơn Trả góp -->
+                <div id="success-contract-action-box" style="display:none;margin-bottom:18px;background:#f8fafc;padding:14px;border-radius:10px;border:1px dashed #38bdf8">
+                    <div style="font-size:13px;color:#0369a1;font-weight:700;margin-bottom:8px">📄 Hợp đồng Mua bán & Tín dụng điện tử đã được tạo:</div>
+                    <button class="btn-hero-primary" style="background:#0284c7;color:#fff;width:100%;padding:11px 16px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px" onclick="openCurrentContractModal()">
+                        📑 Xem & In Hợp Đồng Trả Góp Điện Tử (Đã ký số) →
+                    </button>
+                </div>
+
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+                    <button class="btn-hero-primary" onclick="navigateTo('orders')">
+                        Xem lịch sử đơn hàng
+                    </button>
+                    <button class="btn-hero-outline" onclick="navigateTo('products')">
+                        Tiếp tục mua sắm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG CÁ NHÂN & HỘP THƯ (PROFILE & NOTIFICATIONS)
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-profile">
+        <div class="section profile-container">
+            <!-- Header thông tin tóm tắt User -->
+            <div class="profile-header-card">
+                <div class="profile-avatar-large" id="profile-avatar-char">P</div>
+                <div class="profile-user-info" style="flex:1">
+                    <h2 id="profile-display-name">Người dùng PhiShop</h2>
+                    <p id="profile-display-email">user@gmail.com</p>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <span class="profile-role-badge" id="profile-display-role">Khách hàng</span>
+                        <span style="font-size:12px;color:rgba(255,255,255,.6)" id="profile-display-created">Tham gia: ---</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab điều hướng Profile -->
+            <div class="profile-tabs">
+                <button class="profile-tab-btn active" id="tab-btn-info" onclick="switchProfileTab('info')">
+                    👤 Thông tin cá nhân & Email
+                </button>
+                <button class="profile-tab-btn" id="tab-btn-password" onclick="switchProfileTab('password')">
+                    🔒 Đổi mật khẩu
+                </button>
+                <button class="profile-tab-btn" id="tab-btn-notifications" onclick="switchProfileTab('notifications')">
+                    📬 Hộp thư & Thông báo Admin
+                    <span class="tab-badge" id="profile-tab-notif-count" style="display:none">0</span>
+                </button>
+                <button class="profile-tab-btn" id="tab-btn-supports" onclick="switchProfileTab('supports')">
+                    💬 Lịch sử khiếu nại CSKH
+                </button>
+            </div>
+
+            <!-- Tab Content 1: Cập nhật thông tin cá nhân & Đổi email -->
+            <div class="profile-tab-content" id="tab-content-info">
+                <div class="profile-form-box">
+                    <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">Cập nhật thông tin cá nhân</h3>
+                    <p style="font-size:13px;color:var(--gray-600);margin-bottom:18px">Thay đổi họ tên, số điện thoại, địa chỉ nhận hàng và địa chỉ Gmail của bạn.</p>
+
+                    <div class="form-error" id="profile-info-error" style="display:none;margin-bottom:14px"></div>
+
+                    <div class="form-group">
+                        <label style="font-weight:700">Họ và tên *</label>
+                        <input type="text" id="prof-inp-name" placeholder="Nguyễn Văn An" autocomplete="name">
+                        <div class="field-error-msg" id="err-prof-name"></div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                        <div class="form-group">
+                            <label style="font-weight:700">Địa chỉ Email (Gmail) *</label>
+                            <input type="email" id="prof-inp-email" placeholder="you@gmail.com" autocomplete="email">
+                            <div class="field-error-msg" id="err-prof-email"></div>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:700">Số điện thoại di động</label>
+                            <input type="tel" id="prof-inp-phone" placeholder="0901234567" autocomplete="tel">
+                            <div class="field-error-msg" id="err-prof-phone"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:700">Địa chỉ giao hàng mặc định</label>
+                        <textarea id="prof-inp-address" rows="3" style="width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:inherit;resize:vertical"
+                                  placeholder="Ví dụ: 123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh"></textarea>
+                    </div>
+
+                    <button class="btn-form-submit" id="btn-save-profile" style="background:var(--black);width:auto;padding:12px 28px" onclick="saveUserProfile()">
+                         Lưu thay đổi thông tin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Đổi mật khẩu -->
+            <div class="profile-tab-content" id="tab-content-password" style="display:none">
+                <div class="profile-form-box" style="max-width:540px">
+                    <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">Thay đổi mật khẩu</h3>
+                    <p style="font-size:13px;color:var(--gray-600);margin-bottom:18px">Để bảo mật tài khoản, vui lòng chọn mật khẩu mạnh gồm tối thiểu 6 ký tự.</p>
+
+                    <div class="form-error" id="profile-pass-error" style="display:none;margin-bottom:14px"></div>
+
+                    <div class="form-group">
+                        <label style="font-weight:700">Mật khẩu hiện tại *</label>
+                        <input type="password" id="prof-inp-oldpass" placeholder="••••••••" autocomplete="current-password">
+                        <div class="field-error-msg" id="err-prof-oldpass"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:700">Mật khẩu mới *</label>
+                        <input type="password" id="prof-inp-newpass" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+                        <div class="field-error-msg" id="err-prof-newpass"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:700">Xác nhận mật khẩu mới *</label>
+                        <input type="password" id="prof-inp-confirmpass" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+                        <div class="field-error-msg" id="err-prof-confirmpass"></div>
+                    </div>
+
+                    <button class="btn-form-submit" id="btn-save-password" style="background:#dc2626;width:auto;padding:12px 28px" onclick="changeUserPassword()">
+                        🔑 Cập nhật mật khẩu mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content 3: Hộp thư & Thông báo từ Admin -->
+            <div class="profile-tab-content" id="tab-content-notifications" style="display:none">
+                <div class="profile-form-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--gray-200)">
+                        <div>
+                            <h3 style="font-size:18px;font-weight:800;margin-bottom:2px">Hộp thư & Thông báo</h3>
+                            <p style="font-size:13px;color:var(--gray-600)">Xem phản hồi giải quyết khiếu nại và thông báo cập nhật đơn hàng từ Admin</p>
+                        </div>
+                        <button class="btn-mark-read" onclick="markAllNotificationsAsRead()" style="background:#f1f5f9;padding:8px 14px;border-radius:8px">
+                            ✓ Đánh dấu tất cả đã đọc
+                        </button>
+                    </div>
+
+                    <div id="profile-notifs-container">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 4: Lịch sử khiếu nại CSKH & Phản hồi Admin -->
+            <div class="profile-tab-content" id="tab-content-supports" style="display:none">
+                <div class="profile-form-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--gray-200)">
+                        <div>
+                            <h3 style="font-size:18px;font-weight:800;margin-bottom:2px">Lịch sử phiếu hỗ trợ & Khiếu nại</h3>
+                            <p style="font-size:13px;color:var(--gray-600)">Theo dõi tiến độ và câu trả lời chính thức từ đội ngũ Quản trị PhiShop</p>
+                        </div>
+                        <button class="btn-hero-primary" style="padding:8px 16px;font-size:13px" onclick="openContactModal()">
+                            + Gửi yêu cầu mới
+                        </button>
+                    </div>
+
+                    <div id="profile-supports-container">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG ĐỚN HÀNG
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-orders">
+        <div class="section" style="max-width:800px">
+            <h2 class="section-title">Lịch sử đơn hàng & Trả góp</h2>
+            <p class="section-sub">Theo dõi tình trạng đơn hàng và tiến độ duyệt hồ sơ mua trả góp của bạn</p>
+            <div class="orders-tab-filter">
+                <button class="orders-tab-btn active" id="tab-order-filter-all" onclick="filterOrderTab('all')">
+                    📦 Tất cả đơn hàng
+                </button>
+                <button class="orders-tab-btn" id="tab-order-filter-installment" onclick="filterOrderTab('installment')">
+                    📑 Hồ sơ mua trả góp
+                </button>
+            </div>
+            <div id="orders-container">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG CHI TIẾT SẢN PHẨM (dynamic)
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-detail"></div>
+
+
+    <!-- ══════════════════════════════════════
+         TRANG QUẢN TRỊ (ADMIN DASHBOARD)
+         ══════════════════════════════════════ -->
+    <div class="page" id="page-admin">
+        <div class="admin-layout" id="admin-layout">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar" id="admin-sidebar">
+                <div class="admin-sidebar-header">
+                    <div class="admin-brand">
+                        <span class="admin-logo-icon">⚡</span>
+                        <div class="admin-brand-text">
+                            <strong>PhiShop</strong>
+                            <span>Hệ Thống Quản Trị</span>
+                        </div>
+                    </div>
+                    <button class="admin-sidebar-close" onclick="toggleAdminSidebar()" aria-label="Đóng menu">✕</button>
+                </div>
+
+                <div class="admin-user-pill">
+                    <div class="admin-user-avatar" id="admin-badge-char">A</div>
+                    <div class="admin-user-meta">
+                        <strong id="admin-badge-name">Quách Đại Phi</strong>
+                        <span class="admin-role-tag" id="admin-badge-role">Quản trị viên</span>
+                    </div>
+                </div>
+
+                <!-- Navigation menu -->
+                <nav class="admin-nav">
+                    <button class="admin-nav-item active" data-tab="dashboard" onclick="switchAdminTab('dashboard')">
+                        <span class="admin-nav-icon">📊</span>
+                        <span>Tổng quan & Báo cáo</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="orders" onclick="switchAdminTab('orders')">
+                        <span class="admin-nav-icon">📦</span>
+                        <span>Quản lý Đơn hàng</span>
+                        <span class="admin-nav-badge" id="badge-orders-count" style="display:none">0</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="installments" onclick="switchAdminTab('installments')">
+                        <span class="admin-nav-icon">💳</span>
+                        <span>Quản lý Trả góp</span>
+                        <span class="admin-nav-badge warning" id="badge-inst-count" style="display:none">0</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="products" onclick="switchAdminTab('products')">
+                        <span class="admin-nav-icon">📱</span>
+                        <span>Kho & Sản phẩm</span>
+                        <span class="admin-nav-badge danger" id="badge-lowstock-count" style="display:none">0</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="support" onclick="switchAdminTab('support')">
+                        <span class="admin-nav-icon">💬</span>
+                        <span>CSKH & Hỗ trợ</span>
+                        <span class="admin-nav-badge" id="badge-support-count" style="display:none">0</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="vouchers" onclick="switchAdminTab('vouchers')">
+                        <span class="admin-nav-icon">🏷️</span>
+                        <span>Khuyến mãi & Banner</span>
+                    </button>
+                    <button class="admin-nav-item" data-tab="users" onclick="switchAdminTab('users')">
+                        <span class="admin-nav-icon">👥</span>
+                        <span>Khách hàng & Phân quyền</span>
+                    </button>
+                </nav>
+
+                <div class="admin-sidebar-footer">
+                    <button class="btn-admin-store" onclick="navigateTo('home')">
+                        <span>🌐</span> Về trang bán hàng
+                    </button>
+                    <button class="btn-admin-logout" onclick="logout()">
+                        <span>🚪</span> Đăng xuất
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Admin Wrapper -->
+            <div class="admin-main">
+                <!-- Admin Topbar -->
+                <header class="admin-topbar">
+                    <div class="admin-topbar-left">
+                        <button class="admin-toggle-btn" onclick="toggleAdminSidebar()" title="Mở danh mục menu">
+                            ☰
+                        </button>
+                        <div class="admin-breadcrumbs">
+                            <span class="crumb-root">Quản trị</span>
+                            <span class="crumb-sep">/</span>
+                            <span class="crumb-current" id="admin-current-tab-title">Tổng quan & Báo cáo</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-topbar-right">
+                        <!-- Quick Alerts / Notifications -->
+                        <div class="admin-quick-indicators">
+                            <div class="quick-pill" onclick="switchAdminTab('orders')" title="Đơn hàng chờ xử lý">
+                                <span>📦</span>
+                                <strong id="top-pending-orders">0</strong> đơn chờ
+                            </div>
+                            <div class="quick-pill warning" onclick="switchAdminTab('installments')" title="Hồ sơ trả góp chờ duyệt">
+                                <span>💳</span>
+                                <strong id="top-pending-inst">0</strong> trả góp
+                            </div>
+                            <div class="quick-pill danger" onclick="switchAdminTab('products')" title="Sản phẩm sắp hết hàng (tồn <= 10)">
+                                <span>⚠️</span>
+                                <strong id="top-low-stock">0</strong> sắp hết
+                            </div>
+                        </div>
+
+                        <button class="admin-refresh-btn" onclick="refreshAdminData()" title="Tải lại dữ liệu">
+                             Làm mới
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Admin Tab Content Body -->
+                <div class="admin-content-body" id="admin-content-body">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+
+<!-- ============================================================
+     FOOTER – CHÂN TRANG CHUYÊN NGHIỆP 4 CỘT
+     ============================================================ -->
+<footer class="footer-pro">
+    <div class="footer-top">
+        <div class="footer-container">
+            <!-- Cột 1: Thông tin cửa hàng -->
+            <div class="footer-col col-info">
+                <div class="footer-logo">Phi<span>Shop</span></div>
+                <p class="footer-desc">
+                    Hệ thống bán lẻ điện thoại di động chính hãng uy tín hàng đầu Việt Nam. Cam kết 100% máy mới nguyên seal, chính sách bảo hành vàng và giá cạnh tranh nhất thị trường.
+                </p>
+                <ul class="footer-contact-list">
+                    <li>
+                        <span class="f-icon">📍</span>
+                        <span>123 Đường 3 Tháng 2, Phường 11, Quận 10, TP. Hồ Chí Minh</span>
+                    </li>
+                    <li>
+                        <span class="f-icon">📞</span>
+                        <div>
+                            Tư vấn mua hàng: <a href="tel:18006868" class="f-hotline">1800 6868</a> <em>(Miễn phí cước)</em>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="f-icon">🛠️</span>
+                        <div>
+                            Hỗ trợ kỹ thuật & bảo hành: <a href="tel:18006869" class="f-hotline">1800 6869</a> <em>(8h00 - 21h30)</em>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="f-icon">✉️</span>
+                        <span>Email: <a href="mailto:hotro@phishop.vn">hotro@phishop.vn</a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cột 2: Hỗ trợ khách hàng -->
+            <div class="footer-col">
+                <h4 class="footer-title">Hỗ trợ khách hàng</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showToast('Chính sách bảo hành: 12 tháng chính hãng toàn quốc.')">Chính sách bảo hành chính hãng</a></li>
+                    <li><a href="#" onclick="showToast('Chính sách đổi trả: 1 đổi 1 trong 30 ngày nếu lỗi từ NSX.')">Chính sách đổi trả 1 - 1</a></li>
+                    <li><a href="#" onclick="showToast('Hỗ trợ giao hàng COD toàn quốc và giao siêu tốc 2h.')">Hướng dẫn mua hàng & thanh toán</a></li>
+                    <li><a href="#" onclick="showToast('Trả góp 0% qua công ty tài chính duyệt nhanh bằng CCCD.')">Hướng dẫn mua trả góp 0%</a></li>
+                    <li><a href="#" onclick="navigateTo('orders')">Tra cứu tiến độ đơn hàng</a></li>
+                    <li><a href="#" onclick="showToast('Bảo mật tuyệt đối thông tin cá nhân khách hàng.')">Chính sách bảo mật thông tin</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3: Về chúng tôi -->
+            <div class="footer-col">
+                <h4 class="footer-title">Về chúng tôi</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showToast('PhiShop – Hệ thống bán lẻ điện thoại di động chính hãng.')">Giới thiệu hệ thống PhiShop</a></li>
+                    <li><a href="#" onclick="showToast('Hệ thống hơn 120 siêu thị trên toàn quốc.')">Hệ thống 120+ chi nhánh toàn quốc</a></li>
+                    <li><a href="#" onclick="showToast('Tuyển dụng chuyên viên tư vấn bán hàng & kỹ thuật.')">Tuyển dụng nhân tài 2026</a></li>
+                    <li><a href="#" onclick="showToast('Cập nhật tin tức và đánh giá công nghệ mới nhất.')">Tin tức công nghệ & Khuyến mãi</a></li>
+                    <li><a href="#" onclick="showToast('Chính sách bán hàng doanh nghiệp & dự án B2B.')">Khách hàng doanh nghiệp (B2B)</a></li>
+                    <li><a href="#" onclick="showToast('Mọi ý kiến đóng góp xin liên hệ 1800 6869.')">Góp ý & Khiếu nại dịch vụ</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 4: Kết nối & Thanh toán -->
+            <div class="footer-col col-payment">
+                <h4 class="footer-title">Kết nối & Thanh toán</h4>
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" class="social-btn fb" title="Facebook">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="social-btn yt" title="YouTube">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn tt" title="TikTok">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.97v7.54c-.03 2.19-.94 4.36-2.58 5.82-1.74 1.57-4.14 2.29-6.47 1.95-2.27-.33-4.37-1.7-5.59-3.64-1.22-1.92-1.47-4.38-.69-6.52.78-2.14 2.5-3.8 4.63-4.49 1.14-.37 2.36-.45 3.54-.26v4.11c-.72-.25-1.54-.28-2.27-.08-.73.2-1.37.66-1.76 1.28-.39.63-.48 1.41-.26 2.12.22.71.74 1.3 1.41 1.61.68.31 1.48.33 2.19.06.71-.27 1.25-.86 1.44-1.59.13-.51.15-1.04.15-1.57V.02h.16z"/></svg>
+                    </a>
+                    <a href="https://zalo.me" target="_blank" class="social-btn zl" title="Zalo">
+                        <span style="font-weight:800;font-size:11px">Zalo</span>
+                    </a>
+                </div>
+
+                <div class="footer-subtitle">Phương thức thanh toán</div>
+                <div class="payment-badges">
+                    <span class="pay-badge">VISA</span>
+                    <span class="pay-badge">MasterCard</span>
+                    <span class="pay-badge">JCB</span>
+                    <span class="pay-badge">VNPay</span>
+                    <span class="pay-badge">MoMo</span>
+                    <span class="pay-badge">Trả góp 0%</span>
+                </div>
+
+                <div class="footer-subtitle">Chứng nhận thương hiệu</div>
+                <div class="certification-badges">
+                    <div class="cert-bct">
+                        <span class="bct-check">✓</span>
+                        <div class="bct-text">
+                            <strong>ĐÃ THÔNG BÁO</strong>
+                            <span>BỘ CÔNG THƯƠNG</span>
+                        </div>
+                    </div>
+                    <div class="cert-ssl">
+                        <span>🔒 SSL SECURE 256-BIT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 <strong>PhiShop</strong> – Hệ thống phân phối điện thoại di động chính hãng | Đồ án chuyên ngành của <strong>Quách Đại Phi</strong> (MSSV: <strong>517250182</strong>).</p>
+            <p class="footer-sub-legal">Giấy phép ĐKKD số: 031250182 do Sở KH&ĐT TP.HCM cấp. Tất cả hình ảnh và thông số máy được đồng bộ theo tiêu chuẩn nhà sản xuất.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     MODAL OVERLAY (Login / Register)
+     ============================================================ -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+        <!-- Nội dung được render bằng JS -->
+    </div>
+</div>
+
+
+<!-- ============================================================
+     MODAL OVERLAY HỢP ĐỒNG TRẢ GÓP ĐIỆN TỬ CHÍNH THỨC
+     ============================================================ -->
+<div class="contract-modal-overlay" id="contract-modal-overlay">
+    <div class="contract-modal-container">
+        <!-- Thanh công cụ Hợp đồng (In / Tải / Đóng) -->
+        <div class="contract-toolbar no-print">
+            <div class="contract-toolbar-left">
+                <span class="contract-toolbar-title">📄 Hợp đồng Tín dụng & Mua bán Trả góp điện tử</span>
+                <span class="contract-status-badge">Đã xác thực & Ký số điện tử</span>
+            </div>
+            <div class="contract-toolbar-right">
+                <button type="button" class="btn-contract-action print-btn" onclick="printInstallmentContract()" title="In bản A4 hoặc Lưu thành PDF">
+                     In Hợp đồng (Khổ A4) / Lưu PDF
+                </button>
+                <button type="button" class="btn-contract-action copy-btn" onclick="copyContractNumber()" title="Sao chép số hợp đồng">
+                     Sao chép số HĐ
+                </button>
+                <button type="button" class="btn-contract-close" onclick="closeContractModal()" title="Đóng">
+                    ✕ Đóng
+                </button>
+            </div>
+        </div>
+
+        <!-- Vùng văn bản Hợp đồng chính (A4 printable paper) -->
+        <div class="contract-paper" id="contract-paper">
+            <!-- Nội dung Hợp đồng động được JS render chi tiết -->
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     TOAST NOTIFICATION
+     ============================================================ -->
+<div class="toast" id="toast"></div>
+
+
+<!-- Script -->
+<script src="/js/app.js?v=20260925b"></script>
+<script src="/js/admin.js?v=20260925b"></script>
+</body>
+</html>
